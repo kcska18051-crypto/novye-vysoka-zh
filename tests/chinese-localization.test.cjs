@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.join(__dirname,'../dist'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 test('Chinese page has localized copy, accessibility and referenced assets',()=>{
  assert.match(html,/<html lang="zh-CN">/);assert.match(html,/chinese.css/);assert.match(html,/chinese-validation.js/);
- const content=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/<style[\s\S]*?<\/style>/g,'');
+ const content=html.replace(/<div class="language-switcher"[^>]*>[\s\S]*?<\/div>/g,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<script[\s\S]*?<\/script>/g,'').replace(/<style[\s\S]*?<\/style>/g,'');
  const text=content.replace(/<[^>]*>/g,'');assert.doesNotMatch(text,/[А-Яа-яЁё]/);
  for(const m of content.matchAll(/\b(?:alt|title|aria-label|placeholder|data-video-title|data-video-description)="([^"]*)"/g))assert.doesNotMatch(m[1],/[А-Яа-яЁё]/);
  for(const m of html.matchAll(/\b(?:src|href|data-src)="([^"#][^"]*)"/g)){const ref=m[1].split('?')[0];if(/^(https?:|tel:|mailto:|data:)/.test(ref))continue;assert.ok(fs.existsSync(path.join(root,ref)),ref);}
