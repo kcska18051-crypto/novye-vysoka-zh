@@ -32,12 +32,12 @@
 
   function renderQuarter(view) {
     const metrics = [
-      ['每1索特卡价格', view.metrics.pricePerSotka],
+      ['每100平方米价格', view.metrics.pricePerSotka],
       ['可用', view.metrics.free],
       ['已预订', view.metrics.reserved],
       ['已售', view.metrics.sold]
     ];
-    return `${renderMedia(view)}<button class="map-card-close" type="button" data-map-close aria-label="关闭信息卡">×</button><span class="map-card-type">项目片区</span><h3>${escapeHtml(view.name)}</h3><p class="map-card-description">${escapeHtml(view.description)}</p><div class="map-metrics">${metrics.map(([label,value]) => `<div class="map-metric"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div><div class="map-card-actions"><button class="button map-secondary" type="button" data-open-plan>打开总平面图</button><a class="button button-primary" href="#tour" data-lead-intent="selection">挑选地块</a></div>`;
+    return `${renderMedia(view)}<button class="map-card-close" type="button" data-map-close aria-label="关闭信息卡">×</button><span class="map-card-type">项目片区</span><h3>${escapeHtml(view.name)}</h3><p class="map-card-description">${escapeHtml(view.description)}</p><div class="map-metrics">${metrics.map(([label,value]) => `<div class="map-metric"><span>${label}</span><strong>${escapeHtml(value)}</strong></div>`).join('')}</div><div class="map-card-actions"><button class="button map-secondary" type="button" data-open-plan>打开总平面图</button><a class="button button-primary" href="#tour" data-lead-intent="selection">选择地块</a></div>`;
   }
 
   function renderObject(view) {

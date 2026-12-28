@@ -38,7 +38,7 @@ test('redundant section overlines are removed', () => {
 test('desktop header keeps six key links and a persistent selection action', () => {
   const nav = html.match(/<nav aria-label="页面各部分">([\s\S]*?)<\/nav>/i)?.[1] || '';
   assert.equal((nav.match(/<a /g) || []).length, 6);
-  for (const label of ['关于项目', '城外生活', '如何到达', '地块', '购买条件', '关于团队']) assert.match(nav, new RegExp(label));
+  for (const label of ['项目介绍', '郊外生活', '交通指南', '地块', '购地条件', '团队介绍']) assert.match(nav, new RegExp(label));
   assert.match(html, /class="header-cta"[^>]+data-lead-intent="selection"/);
 });
 
@@ -64,13 +64,13 @@ test('final form names the result of the selected action', () => {
 });
 
 test('company reasons address five distinct buyer concerns', () => {
-  for (const reason of ['法律透明', '直接购买', '了解区域', '交易协助', '业主提供分期付款']) {
+  for (const reason of ['法律透明', '直接购买', '了解区域', '交易协助', '土地所有人提供分期付款']) {
     assert.match(html, new RegExp(reason));
   }
 });
 
 test('faq covers ownership, access, viewing, and purchase terms in concise answers', () => {
-  for (const question of ['谁出售地块？', '地块的进出道路如何安排？', '可以前来查看地块吗？', '如何提供分期付款？']) {
+  for (const question of ['谁负责出售地块？', '通往这些地块的道路情况如何？', '可以前来查看地块吗？', '分期付款的具体条件是什么？']) {
     assert.match(html, new RegExp(question.replace(/[?]/g, '\\?')));
   }
   const faq = html.match(/<div class="faq-list reveal"[\s\S]*?<\/div>\s*<\/section>/)?.[0] || '';

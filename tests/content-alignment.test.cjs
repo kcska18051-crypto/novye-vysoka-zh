@@ -8,9 +8,9 @@ const css = fs.readFileSync(path.join(__dirname, '..', 'dist', 'styles.css'), 'u
 
 test('uses the current approved Chinese hero and lifestyle message', () => {
   assert.match(html, /id="hero-title">熟悉的地方<br>新的可能性/);
-  assert.match(html, /id="about-title">人们喜爱城外生活的一切 — 都在附近/);
-  assert.match(html, /让人想要<br>在城外度过的日子/);
-  assert.match(html, /选择一个片区<br>建造自己的家/);
+  assert.match(html, /id="about-title">郊外生活的种种美好，都在身边/);
+  assert.match(html, /让人想要<br>在郊外度过的日子/);
+  assert.match(html, /为自己的家<br>选择片区/);
 });
 
 test('keeps four-quarter scope with four confirmed named map regions', () => {
@@ -27,27 +27,27 @@ test('keeps agreed route destinations and buyer questions', () => {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'dist', 'transport-approved-data.js'), 'utf8'), context);
   assert.deepEqual(Object.values(context.window.TRIP_PLANNER_DATA.cities), ['莫斯科', '雅罗斯拉夫尔', '雷宾斯克', '乌格利奇']);
-  for (const question of ['还有哪些公用设施可用？', '价格包含什么？', '可以从另一个城市了解地块吗？']) assert.ok(html.includes(question));
+  for (const question of ['还有哪些公用设施可用？', '价格包含什么？', '可以从另一个城市了解地块情况吗？']) assert.ok(html.includes(question));
   assert.doesNotMatch(html, /待确认<\/strong>/);
   assert.doesNotMatch(html, /从梅什金出发/);
 });
 
 test('shows qualified house-prize promotion with dates and participation action', () => {
   const promotion = html.match(/<aside class="house-promotion"[\s\S]*?<\/aside>/)?.[0] || '';
-  assert.match(promotion, /我们抽奖送出<br>住宅，面向<br>购地客户/);
+  assert.match(promotion, /购地抽奖，<br>赢取模块化住宅/);
   assert.match(promotion, /2025年10月30日至2027年12月31日/);
   assert.match(promotion, /src="assets\/promotion\/modular-house\.webp"/);
   assert.match(promotion, /data-lead-intent="promotion"[^>]*>参加活动/);
-  for (const phrase of ['在活动期间购买地块', '每购买一个地块 — 一张参与抽奖的票', '活动结束后举行住宅抽奖']) assert.ok(promotion.includes(phrase));
+  for (const phrase of ['在活动期间购买地块', '每购买一个地块，即可获得一张抽奖券', '活动结束后，将通过抽奖确定获奖者']) assert.ok(promotion.includes(phrase));
   assert.doesNotMatch(promotion, /保证获奖|购地即送住宅/);
   assert.doesNotMatch(css, /\.promotion-band:hover \.promotion-image/);
 });
 
 test('keeps current project features and minimum land price fact-led', () => {
   assert.match(html, /<h2>个人住宅建设用地<\/h2>/);
-  assert.match(html, /“新维索卡”位于雷宾斯克区的森林之间/);
-  assert.match(html, /class="hero-price"[^>]*>每1索特卡45 000卢布起/);
-  assert.match(html, /<h2>直接向业主购买<\/h2>/);
+  assert.match(html, /“新维索卡”位于雷宾斯克区的森林中/);
+  assert.match(html, /class="hero-price"[^>]*>每100平方米45,000卢布起/);
+  assert.match(html, /<h2>直接向地块所有人购买<\/h2>/);
   assert.match(html, /建设的可能性取决于具体地块的规则和限制/);
   assert.doesNotMatch(html, /200多块独立住宅建设用地|275公顷/);
   assert.doesNotMatch(html, /已建成餐厅|免费租船|保证升值/);
@@ -69,9 +69,9 @@ test('presents direct purchase with 30 percent down and 12 equal payments', () =
   const purchase = html.match(/<section class="purchase"[\s\S]*?<\/section>/)?.[0] || '';
   assert.match(purchase, /分期付款，无需银行参与/);
   assert.match(purchase, /<dt>首付款<\/dt><dd>30<span>%<\/span><\/dd>/);
-  assert.match(purchase, /<dt>等额月付款<\/dt><dd>12<\/dd>/);
+  assert.match(purchase, /<dt>每月等额支付<\/dt><dd>12<\/dd>/);
   assert.match(purchase, /data-lead-intent="installment"[^>]*>了解分期付款条件/);
-  assert.match(purchase, /直接向业主购买/);
+  assert.match(purchase, /直接向土地所有人购买/);
   assert.match(purchase, /href="#faq"/);
 });
 

@@ -30,7 +30,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -48,7 +48,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -66,7 +66,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -84,7 +84,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -105,7 +105,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -126,7 +126,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -145,7 +145,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -165,7 +165,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -190,7 +190,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -215,7 +215,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "totalMinutes": null,
@@ -233,7 +233,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "alternative": "bus",
@@ -252,7 +252,7 @@ window.TRIP_PLANNER_DATA = {
         },
         {
           "title": "杰格佳里齐 → 所选片区",
-          "text": "出发前我们将发送定位及通行路线图。"
+          "text": "出发前，我们会把地图定位和行车路线图发给您。"
         }
       ],
       "alternative": "bus",

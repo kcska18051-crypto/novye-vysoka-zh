@@ -238,7 +238,7 @@ h2{font-size:clamp(34px,4.1vw,57px)}
 /* Gallery state changes are immediate: no delayed captions or resizing tween. */
 .life .journey-panel,.life .journey-panel img,.life .journey-rail-label,.life .journey-copy,.life .journey-track[data-direction] .journey-panel.is-active .journey-copy{animation:none;transition:none;transform:none}
 .life .journey-panel:not(.is-active){filter:none}
-.life .journey-rail-label{transform:translateX(-50%) rotate(180deg)}
+.life .journey-rail-label{transform:translateX(-50%)}
 @media(max-width:760px){.life .journey-panel{opacity:1}.life .journey-copy small{margin-bottom:7px}.life .journey-panel[data-scene] .journey-copy em{margin-top:8px}}
 @media(min-width:761px) and (max-width:1000px){.life .journey-panel[data-scene] img{height:100%;object-fit:cover}.life .journey-panel[data-scene] .journey-shade{display:block}}
 

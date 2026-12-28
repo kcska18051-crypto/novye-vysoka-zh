@@ -299,7 +299,7 @@
   const leadClose = leadDialog?.querySelector('.lead-dialog-close');
   let leadReturnFocus = null;
   const leadContent = {
-    selection: { title: '挑选地块', submit: '获取地块选集' },
+    selection: { title: '选择地块', submit: '获取地块选集' },
     tour: { title: '预约参观', submit: '预约参观' },
     installment: { title: '分期付款地块', submit: '获取咨询' },
     promotion: { title: '参加活动', submit: '提交申请' }
@@ -314,7 +314,7 @@
     if (intents) intents.hidden = selectedIntent === 'promotion' || selectedIntent === 'installment';
     const intro = leadDialog?.querySelector('.lead-dialog-intro p');
     if (intro) intro.textContent = selectedIntent === 'installment'
-      ? '留下电话，我们将帮您挑选地块并介绍购买条件'
+      ? '留下电话，我们将帮您选择地块并介绍购地条件'
       : selectedIntent === 'promotion'
       ? '留下联系方式，团队将联系您并介绍活动参与方式。'
       : '留下联系方式，团队将确认您的计划并提出合适的下一步。';

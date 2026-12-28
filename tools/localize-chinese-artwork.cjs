@@ -16,7 +16,7 @@ fs.writeFileSync(root+'assets/redstar-agency-credit.svg',svg(179,18,text(0,13,'�
 for(const [id,title,price] of [['degtyaritsy','杰格佳里齐','70,000'],['nikolo','尼科洛科尔马','45,000']]){
  let body=`<image href="${png('assets/quarter-overview/'+id+'-plan.png')}" width="1680" height="1187"/><rect width="700" height="144" fill="white"/>`;
  body+=text(24,49,title,29,'#111');
- body+=`<rect x="22" y="75" width="49" height="22" fill="#ceff96" stroke="#333"/>`+text(82,95,`${price} 卢布起 / 索特卡`,20,'#111');
+ body+=`<rect x="22" y="75" width="49" height="22" fill="#ceff96" stroke="#333"/>`+text(82,95,`每100平方米${price}卢布起`,20,'#111');
  if(id==='degtyaritsy')body+=`<rect x="22" y="115" width="49" height="22" fill="#ffae46" stroke="#333"/>`+text(82,134,'特别价格',20,'#111');
  body+=`<rect x="1620" y="98" width="60" height="26" fill="white"/>`+text(1620,117,'200 米',17,'#111');
  if(id==='nikolo'){
@@ -38,9 +38,9 @@ const labels=[
 let patch='<g transform="scale(1.4)" font-family="'+family+'">';
 for(const [x,y,w,h,t,size]of labels){patch+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h>23?10:2}" fill="#34442b" fill-opacity="1"/>`+text(x+w/2,y+h*.71,t,size,'#fff9e9','text-anchor="middle"');}
 // Road labels in the source are rotated; cover only those labels, not the road.
-patch+=`<path d="M466 0l71 61-11 15-70-66Z" fill="#697356"/>`+text(482,24,'科普里诺 30公里',11,'#fff9e9','transform="rotate(43 482 24)"');
+patch+=`<path d="M471 0l79 72-13 14-79-73Z" fill="#697356"/>`+text(479,26,'科普里诺 30公里',11,'#fff9e9','transform="rotate(43 479 26)"');
 patch+=`<path d="M1117 618l83-57v24l-74 49Z" fill="#667054"/>`+text(1136,617,'雷宾斯克 25公里',10,'#fff9e9','transform="rotate(-34 1136 617)"');
-patch+=`<path d="M895 841l25-87 16 5-25 87Z" fill="#687452"/>`+text(907,832,'乌格利奇 45公里',10,'#fff9e9','transform="rotate(-74 907 832)"');
+patch+=`<path d="M887 839l25-87 21 6-25 87Z" fill="#687452"/>`+text(904,831,'乌格利奇 45公里',10,'#fff9e9','transform="rotate(-74 904 831)"');
 patch+='</g>';
 overview=overview.replace(/<\/svg>\s*$/,patch+'</svg>');fs.writeFileSync(root+'assets/quarter-overview/overview-clean.svg',overview);
 // Preserve the original basemap and routes; cover only prominent Russian captions.
