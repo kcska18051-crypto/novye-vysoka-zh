@@ -26,15 +26,15 @@
     if(busy)return;busy=true;activeTrigger=trigger;
     const id=trigger.dataset.quarter,name=quarters[id];
     $('#qe-detail-title').textContent=name;
-    plan.loading='eager';plan.src=id==='chernaya'?'assets/quarter-overview/chernaya-plan-20261028.jpg':(['degtyaritsy','nikolo'].includes(id)?`assets/quarter-overview/${id}-plan-zh.svg?v=sotka-20261119`:`assets/quarter-overview/${id}-plan.png`);plan.alt=`片区原始总平面图 «${name}»`;
+    plan.loading='eager';plan.src=id==='chernaya'?'assets/quarter-overview/chernaya-plan-20261028.jpg':(['degtyaritsy','nikolo'].includes(id)?`assets/quarter-overview/${id}-plan-zh.svg?v=metric-2`:`assets/quarter-overview/${id}-plan.png`);plan.alt=`片区原始总平面图 «${name}»`;
     viewer.setAttribute('aria-label',`片区总平面图 «${name}»。缩放：加号和减号。移动：方向键或拖动。`);
     const price=priceData[id];$('.qe-price').hidden=!price;
-    if(price)$('.qe-price').innerHTML=`${price.toLocaleString('zh-CN')} 卢布起<span>每1索特卡</span>`;
+    if(price)$('.qe-price').innerHTML=`<span>每100平方米</span>${price.toLocaleString('zh-CN')}卢布起`;
     $('.qe-key').hidden=!['degtyaritsy','nikolo'].includes(id);
-    if(price)$('.qe-key p').lastChild.textContent=`${price.toLocaleString('zh-CN')} 卢布起/索特卡`;
+    if(price)$('.qe-key p').lastChild.textContent=`每100平方米${price.toLocaleString('zh-CN')}卢布起`;
     $('.qe-key p:last-child').hidden=id!=='degtyaritsy';
     $('[data-plan-quarter]').dataset.planQuarter=name;
-    $('#qe-pdf').href=`assets/quarter-overview/${id}-plan.pdf?v=sotka-20261119`;$('#qe-pdf').download=`${name} — 总平面图.pdf`;
+    $('#qe-pdf').href=`assets/quarter-overview/${id}-plan.pdf?v=metric-2`;$('#qe-pdf').download=`${name} — 总平面图.pdf`;
     detail.hidden=false;detail.showModal();
     document.body.style.overflow='hidden';
     scale=1;x=y=0;paint();
@@ -71,6 +71,6 @@
     const trigger=e.target.closest('[data-lead-intent]');if(!trigger)return;
     const form=document.querySelector('[data-lead-form]');if(!form)return;
     form.querySelector('[data-selected-quarter]')?.remove();
-    if(trigger.dataset.planQuarter){const field=document.createElement('input');field.type='hidden';field.name='quarter';field.value=trigger.dataset.planQuarter;field.dataset.selectedQuarter='';form.append(field);document.querySelector('#lead-dialog-title').textContent=`挑选地块 — ${field.value}`;}
+    if(trigger.dataset.planQuarter){const field=document.createElement('input');field.type='hidden';field.name='quarter';field.value=trigger.dataset.planQuarter;field.dataset.selectedQuarter='';form.append(field);document.querySelector('#lead-dialog-title').textContent=`选择地块 — ${field.value}`;}
   });
 })();
